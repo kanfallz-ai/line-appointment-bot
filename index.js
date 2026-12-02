@@ -80,9 +80,12 @@ async function downloadImage(messageId) {
 }
 
 // ===== Analyze with freellmapi =====
+async function // ใส่ URL ngrok ของคุณ (เติม /v1/chat/completions ต่อท้าย)
+const FREELLM_ENDPOINT = 'https://messiest-blaise-trite.ngrok-free.dev/v1/chat/completions';
+
 async function analyzeWithFreellm(imageBuffer) {
   const base64 = imageBuffer.toString('base64');
-  const mimeType = 'image/jpeg'; // LINE ส่งมาเป็น jpeg
+  const mimeType = 'image/jpeg';
 
   const prompt = `วิเคราะห์รูปภาพนี้เป็นเอกสารนัดหมาย/การประชุม ดึงข้อมูลสำคัญออกมาเป็นภาษาไทย ตามรูปแบบนี้:
 
@@ -97,9 +100,8 @@ async function analyzeWithFreellm(imageBuffer) {
 ถ้าข้อมูลไหนไม่มี ให้เขียน "ไม่ระบุ" ให้คำตอบสั้น กระชับ`;
 
   try {
-    // ใช้ freellmapi endpoint (ผ่าน OpenClaw Gateway)
     const response = await axios.post(
-      'http://host.docker.internal:18789/v1/chat/completions', // หรือ URL จริงของ freellmapi
+      FREELLM_ENDPOINT,
       {
         model: 'freellmapi/auto',
         messages: [
