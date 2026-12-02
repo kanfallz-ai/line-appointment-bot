@@ -7,7 +7,11 @@ const config = {
     channelSecret: process.env.CHANNEL_SECRET,
 };
 
-const client = new line.Client(config);
+// DEBUG: ตรวจสอบ Env Variables
+console.log('🔍 DEBUG CHANNEL_ACCESS_TOKEN:', process.env.CHANNEL_ACCESS_TOKEN ? 'LOADED ✅' : 'MISSING ❌');
+console.log('🔍 DEBUG CHANNEL_SECRET:', process.env.CHANNEL_SECRET ? 'LOADED ✅' : 'MISSING ❌');
+
+const client = new line.Client(config); // บรรทัดเดิม
 
 app.post('/webhook', line.middleware(config), (req, res) => {
     Promise.all(req.body.events.map(handleEvent))
